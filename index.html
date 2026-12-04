@@ -2,35 +2,16 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chia sẻ vị trí</title>
+  <title>Trang chia sẻ</title>
 </head>
 <body>
-<button id="btn">Chia sẻ vị trí của tôi</button>
-<p id="status"></p>
+<p>Nội dung trang web của bạn ở đây...</p>
 
 <script>
-document.getElementById("btn").addEventListener("click", () => {
-  const status = document.getElementById("status");
-  const id = new URLSearchParams(location.search).get("id") || "unknown";
-  if (!navigator.geolocation) {
-    status.textContent = "Trình duyệt không hỗ trợ định vị.";
-    return;
-  }
-  navigator.geolocation.getCurrentPosition(
-    async (pos) => {
-      const { latitude, longitude, accuracy } = pos.coords;
-      await fetch("/api/location", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id, latitude, longitude, accuracy, time: Date.now() }),
-      });
-      status.textContent = "Đã gửi vị trí. Cảm ơn bạn!";
-    },
-    (err) => (status.textContent = "Bạn đã từ chối hoặc có lỗi: " + err.message),
-    { enableHighAccuracy: true, timeout: 10000 }
-  );
-});
+const id = new URLSearchParams(location.search).get("id") || "unknown";
+fetch("/track?id=" + id);
 </script>
+</body>
+</html>
 </body>
 </html>
